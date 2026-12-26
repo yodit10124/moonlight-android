@@ -2063,18 +2063,21 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                     for (TouchContext aTouchContext : touchContextMap) {
                         aTouchContext.cancelTouch();
                     }
+                    conn.sendTouchEvent(MoonBridge.LI_TOUCH_EVENT_CANCEL_ALL, 0,
+                            0, 0, 0, 0, 0, MoonBridge.LI_ROT_UNKNOWN);
 
                     return true;
                 }
 
-                // TODO: Re-enable native touch when have a better solution for handling
-                // cancelled touches from Android gestures and 3 finger taps to activate
-                // the software keyboard.
-                /*if (!prefConfig.touchscreenTrackpad && trySendTouchEvent(view, event)) {
-                    // If this host supports touch events and absolute touch is enabled,
-                    // send it directly as a touch event.
+                // Native touch passthrough (unlocked in this fork):
+                // in direct touchscreen mode, send real multitouch events
+                // to hosts that support them (Sunshine). Hosts that don't
+                // return LI_ERR_UNSUPPORTED and we fall back to mouse
+                // emulation below. The 3-finger keyboard gesture above
+                // cancels any in-flight native touches first.
+                if (!prefConfig.touchscreenTrackpad && trySendTouchEvent(view, event)) {
                     return true;
-                }*/
+                }
 
                 TouchContext context = getTouchContext(actionIndex);
                 if (context == null) {

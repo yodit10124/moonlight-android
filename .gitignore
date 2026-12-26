@@ -45,3 +45,6 @@ app/.externalNativeBuild/
 
 # Prebuilt dependencies
 libs/
+# 签名密钥绝不进仓库
+*.jks
+*.keystore
